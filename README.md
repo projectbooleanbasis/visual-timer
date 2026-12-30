@@ -1,6 +1,27 @@
 # Visual Timer
-Deploy all files in this directory to the root of a public GitHub repository. In Settings > Pages, select Deploy from a branch, main, /(root), Save. Open the published HTTPS URL in iPhone Safari, then Share > Add to Home Screen (enable Open as Web App if shown). Open online once to cache files. No backend required.
 
-Run locally: `python3 -m http.server 8000`, then open http://localhost:8000. Run logic tests: `node test.js`.
+Tap or drag around the clock face, or enter 1–60 minutes, then start the timer.
+The countdown fills the clock at the start and shrinks in proportion to the
+remaining time. The app saves timer state on the device.
 
-Durations: 1–180 minutes. The clock face defaults to 30 minutes and expands for longer durations. The full timer option scales to the selected duration. Timer state persists locally. Screen wake lock and sound depend on browser support; locked-screen alarms are not guaranteed. Test on actual iPhone before relying on it.
+Open the published HTTPS URL in iPhone Safari, then choose **Share → Add to Home
+Screen**. Enable **Open as Web App** if shown. Launch the app online once to
+cache its files for offline use. Screen wake lock and the completion chime
+depend on browser support and whether the app stays active.
+
+## Local testing
+
+Run `node test.js` for the logic tests. Serve the app with
+`python3 -m http.server 8000` from this directory.
+
+To run browser tests, install Playwright and Chromium, then run
+`node test-browser.js http://localhost:8000/` while the server is running.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+```
+
+The browser test also accepts the deployed HTTPS site URL. It checks two
+iPhone-sized viewports, touch selection, countdown, chime scheduling, and
+offline loading.

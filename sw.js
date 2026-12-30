@@ -1,14 +1,14 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `visual-timer:${SCOPE}:`;
 // Increment the version when a precached file changes.
-const CACHE = `${CACHE_PREFIX}v2`;
+const CACHE = `${CACHE_PREFIX}v3`;
 const INDEX = new URL('index.html', SCOPE).href;
 const FILES = ['./', './index.html', './timer.js', './app.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => cache.addAll(FILES))
+    .then(cache => cache.addAll(FILES.map(file => new Request(new URL(file, SCOPE), { cache: 'reload' }))))
     .then(() => self.skipWaiting()));
 });
 
